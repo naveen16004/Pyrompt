@@ -1,0 +1,1 @@
+app = FastAPI(title="Pyrompt API", version="0.1.0")
