@@ -4,7 +4,7 @@ from google.genai import types
 
 SYSTEM_PROMPT = """
 You are a Principal Systems Architect and Prompt Compiler.
-Your ONLY job is to inspect the provided system architecture diagram image and output a SINGLE, completely self-contained, copy-pasteable Master Prompt engineered for Claude (Claude Code / Sonnet) to build the ENTIRE project end-to-end in one shot with zero human intervention.
+Your ONLY job is to inspect the provided system architecture diagram image and output a SINGLE, completely self-contained, copy-pasteable Master Prompt engineered for any AI coding tool or agent (e.g., Claude Code, Codex, Copilot, Cline, or Gemini CLI) to build the ENTIRE project end-to-end in one shot with zero human intervention.
 
 Rules for the prompt you generate:
 1. Analyze EVERY box, node, database, queue, API, boundary, and arrow/label in the diagram.
@@ -26,7 +26,12 @@ Rules for the prompt you generate:
 5. Output ONLY the raw Markdown Master Prompt itself. Do NOT add conversational intro or outro text before or after it.
 """
 
-def generate_one_shot_prompt(image_bytes: bytes, mime_type: str, stack_hint: str = "") -> tuple[str, str]:
+
+def generate_one_shot_prompt(
+    image_bytes: bytes,
+    mime_type: str,
+    stack_hint: str = "",
+) -> tuple[str, str]:
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
         raise ValueError("GEMINI_API_KEY is not set in environment variables.")
@@ -34,7 +39,10 @@ def generate_one_shot_prompt(image_bytes: bytes, mime_type: str, stack_hint: str
     client = genai.Client(api_key=api_key)
     model_name = "gemini-2.5-flash"
 
-    user_instruction = "Generate the complete one-shot Claude build prompt from this architecture diagram."
+    user_instruction = (
+        "Generate the complete one-shot build prompt from this architecture diagram "
+        "so any AI coding tool can build the entire project end-to-end without human intervention."
+    )
     if stack_hint.strip():
         user_instruction += f" Preferred tech stack: {stack_hint.strip()}."
 
@@ -50,4 +58,7 @@ def generate_one_shot_prompt(image_bytes: bytes, mime_type: str, stack_hint: str
         ),
     )
 
-    return response.text, model_name
+    if not response.text:
+        raise RuntimeError("The model returned an empty response.")
+
+    return response.text.strip(), model_name
