@@ -37,7 +37,7 @@ def generate_one_shot_prompt(
         raise ValueError("GEMINI_API_KEY is not set in environment variables.")
 
     client = genai.Client(api_key=api_key)
-    model_name = "gemini-2.5-flash"
+    model_name = "gemini-3.5-flash-lite"
 
     user_instruction = (
         "Generate the complete one-shot build prompt from this architecture diagram "
