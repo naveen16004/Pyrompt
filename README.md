@@ -1,32 +1,54 @@
-# Pyrompt
+# 🔥 Pyrompt
 
-**One architecture diagram in. One complete, zero-ambiguity Claude build prompt out.**
+**A bidirectional AI architecture compiler: Diagram ➡️ One-Shot Build Prompt & Project Idea ➡️ Architecture Diagram.**
 
-Pyrompt is a Vision-to-Prompt compiler built with **FastAPI**, **Gemini Vision**, and **React**. Upload any system architecture diagram (Excalidraw, Draw.io, Figma, or whiteboard photo), and Pyrompt generates a single, self-contained Master Prompt engineered so **Claude can build the entire project end-to-end in one shot**—without stopping for clarifying questions or leaving `// TODO` placeholders.
-
----
-
-## How It Works
-1. **Upload** a system architecture image (`.png`, `.jpg`, `.webp`) + optional tech stack hint.
-2. **Analyze** every box, arrow, database, API boundary, and data flow via Vision LLM.
-3. **Compile** a single copy-pasteable Master Prompt containing:
-   - Anti-lazy directives (complete code, no placeholders, no follow-up questions)
-   - Exact directory & file tree
-   - Component-by-component specs mapped from the diagram
-   - Full API contract & DB schema
-   - Exact `.env.example`, install, and run commands
+**Pyrompt** is a full-stack developer tool built with **FastAPI**, **Gemini Vision (`gemini-3.5-flash-lite`)**, **React**, and **TypeScript**. Upload any system architecture diagram to get **one complete, zero-ambiguity Master Prompt** engineered for **any AI coding tool** (Claude Code, Codex, Copilot, Cline, Gemini CLI, etc.)—or describe a project idea to generate a live, exportable **Mermaid.js** system architecture diagram.
 
 ---
 
-## Project Structure
+## ✨ Key Features
+
+- 🖼️ **Diagram → One-Shot Master Prompt** *(Live)*
+  Upload (or `Ctrl+V` paste) any architecture image (`.png`, `.jpg`, `.webp`) and get a single, copy-pasteable Markdown prompt with:
+  - Anti-lazy directives (no `// TODO`s, no placeholders, no follow-up questions)
+  - Exact directory & file tree
+  - Component-by-component specs mapped from every box and arrow
+  - Complete API contracts, DB schemas, `.env.example`, and run commands
+- 📐 **Idea → Architecture Diagram** *(Coming in Days 3–5)*
+  Enter a project prompt and generate a clean, interactive **Mermaid.js** architecture diagram you can preview live, copy as code, or export as **SVG / PNG**.
+- 🔁 **Closed-Loop Workflow** *(Coming Day 5)*
+  Go seamlessly from **Idea → Architecture Diagram → One-Shot Master Prompt** without leaving the app.
+- 🤖 **Tool-Agnostic Output**
+  Works across any AI coding assistant or agent—not locked to a single vendor.
+- 📋 **Fast Developer UX**
+  Drag-and-drop / clipboard paste upload, optional tech stack override, one-click **Copy**, and **`.md` download**.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Backend:** Python, FastAPI, Pydantic, `google-genai` (`gemini-3.5-flash-lite`), `python-dotenv`
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS v4, `lucide-react`
+- **Diagram Rendering:** Mermaid.js *(Days 3–4)*
+
+---
+
+## 📁 Project Structure
+
 ```text
 Pyrompt/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py            # FastAPI server + /generate-prompt endpoint
-│   │   ├── prompt_engine.py   # Vision LLM call + system prompt
-│   │   └── schemas.py         # Pydantic response models
+│   │   ├── main.py            # FastAPI server & API endpoints
+│   │   ├── prompt_engine.py   # Vision-to-Prompt & Idea-to-Diagram engine
+│   │   └── schemas.py         # Pydantic request/response models
 │   ├── requirements.txt
 │   └── .env.example
-├── frontend/                  # React + TypeScript + Vite + Tailwind (Coming Day 2)
-└── examples/                  # Sample diagrams & generated prompts
+├── frontend/
+│   ├── src/
+│   │   ├── App.tsx            # Split-screen Pyrompt UI
+│   │   └── index.css          # Tailwind v4 styles
+│   ├── vite.config.ts
+│   └── package.json
+├── examples/                  # Sample architecture diagrams & outputs
+└── README.md
