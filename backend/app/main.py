@@ -1,12 +1,12 @@
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-from app.schemas import PromptResponse
-from app.prompt_engine import generate_one_shot_prompt
+from app.schemas import PromptResponse, DiagramRequest, DiagramResponse
+from app.prompt_engine import generate_one_shot_prompt, generate_architecture_diagram
 
 load_dotenv()
 
-app = FastAPI(title="Pyrompt API", version="0.1.0")
+app = FastAPI(title="Pyrompt API", version="0.2.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -16,9 +16,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
 
 @app.post("/generate-prompt", response_model=PromptResponse)
 async def generate_prompt(
@@ -36,5 +38,17 @@ async def generate_prompt(
             stack_hint=stack_hint,
         )
         return PromptResponse(prompt=prompt_text, model_used=model_used)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/generate-diagram", response_model=DiagramResponse)
+def generate_diagram(payload: DiagramRequest):
+    try:
+        mermaid_code, model_used = generate_architecture_diagram(
+            idea=payload.idea,
+            stack_hint=payload.stack_hint,
+        )
+        return DiagramResponse(mermaid_code=mermaid_code, model_used=model_used)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
